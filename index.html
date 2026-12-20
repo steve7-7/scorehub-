@@ -15,6 +15,14 @@
         ::-webkit-scrollbar-track { background: #0f172a; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: #475569; }
+        .league-choice { width: 100%; display: flex; align-items: center; gap: .75rem; padding: .65rem .75rem; text-align: left; border-radius: 1rem; border: 1px solid rgba(51, 65, 85, .7); background: rgba(30, 41, 59, .45); transition: background .18s ease, border-color .18s ease, transform .18s ease; }
+        .league-choice:hover { background: rgba(30, 41, 59, .95); border-color: rgba(52, 211, 153, .45); transform: translateX(2px); }
+        .league-choice[aria-pressed="true"] { background: rgba(16, 185, 129, .12); border-color: rgba(16, 185, 129, .55); }
+        .league-mark { width: 2rem; height: 2rem; flex: 0 0 2rem; border-radius: .75rem; display: flex; align-items: center; justify-content: center; font-size: .62rem; font-weight: 800; }
+        .league-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: .12rem; }
+        .league-copy strong { color: #f8fafc; font-size: .72rem; line-height: 1.15rem; }
+        .league-copy small { color: #94a3b8; font-size: .62rem; line-height: .9rem; }
+        .league-arrow { color: #64748b; font-size: 1.3rem; line-height: 1; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-white">
@@ -37,7 +45,7 @@
                 <a href="#" class="text-white hover:text-emerald-400 transition font-semibold">Home</a>
                 <a href="#" class="hover:text-emerald-400 transition">Live Scores</a>
                 <a href="#" class="hover:text-emerald-400 transition">Fixtures</a>
-                <a href="#" class="hover:text-emerald-400 transition">Leagues</a>
+                <a href="./popular-leagues.html" class="hover:text-emerald-400 transition">Leagues</a>
                 <a href="#" class="hover:text-emerald-400 transition">News</a>
                 <a href="#" class="hover:text-emerald-400 transition">Teams</a>
                 <a href="#" class="hover:text-emerald-400 transition">Stats</a>
@@ -120,7 +128,7 @@
         </div>
     </div>
 
-    <div class="bg-[#0b0f19] border-b border-slate-800 py-2.5 px-4 lg:px-8">
+    <div id="live-ticker" class="bg-[#0b0f19] border-b border-slate-800 py-2.5 px-4 lg:px-8">
         <div class="max-w-7xl mx-auto flex items-center gap-4 overflow-x-auto no-scrollbar">
             <!-- Ticker Item 1 -->
             <div class="bg-[#131b2e] hover:bg-[#1e293b] border border-slate-800 rounded-xl px-4 py-2 flex items-center gap-4 shrink-0 transition cursor-pointer">
@@ -189,7 +197,7 @@
         <!-- Hero Featured Banner & Top Scorers Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
             <!-- Featured Live Match Card (8 Cols) -->
-            <div class="lg:col-span-8 bg-gradient-to-br from-[#131f36] via-[#0f172a] to-[#0b0f19] rounded-3xl p-6 lg:p-8 border border-slate-800 relative overflow-hidden flex flex-col justify-between shadow-2xl">
+            <div id="featured-match" class="lg:col-span-8 bg-gradient-to-br from-[#131f36] via-[#0f172a] to-[#0b0f19] rounded-3xl p-6 lg:p-8 border border-slate-800 relative overflow-hidden flex flex-col justify-between shadow-2xl">
                 <!-- Decorative Stadium background glow -->
                 <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -345,80 +353,30 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             
             <!-- Column 1: Popular Leagues (3 Cols) -->
-            <div class="lg:col-span-3 bg-[#111827] rounded-3xl p-5 border border-slate-800 space-y-4">
+            <!-- Popular leagues: links load that league's ESPN scoreboard. -->
+            <aside id="popular-leagues" class="lg:col-span-3 bg-[#111827] rounded-3xl p-5 border border-slate-800 space-y-4 self-start">
                 <div class="flex items-center justify-between mb-2">
-                    <h3 class="font-bold text-sm text-white">Popular Leagues</h3>
-                    <a href="#" class="text-xs font-semibold text-emerald-400 hover:underline">View All</a>
+                    <div>
+                        <h3 class="font-bold text-sm text-white">Popular Leagues</h3>
+                        <p class="text-[10px] text-slate-500 mt-1">Choose a competition to view its scores</p>
+                    </div>
+                    <a href="./popular-leagues.html" class="text-xs font-semibold text-emerald-400 hover:underline whitespace-nowrap">League directory →</a>
                 </div>
-                
-                <div class="space-y-2">
-                    <a href="#" class="flex items-center justify-between p-3 rounded-2xl bg-[#1e293b]/50 hover:bg-[#1e293b] border border-slate-800/80 transition">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center font-bold text-xs">PL</div>
-                            <div>
-                                <h4 class="text-xs font-bold text-white">Premier League</h4>
-                                <p class="text-[10px] text-slate-400">20 Teams</p>
-                            </div>
-                        </div>
-                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </a>
-                    
-                    <a href="#" class="flex items-center justify-between p-3 rounded-2xl bg-[#1e293b]/50 hover:bg-[#1e293b] border border-slate-800/80 transition">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold text-xs">CL</div>
-                            <div>
-                                <h4 class="text-xs font-bold text-white">UEFA Champions League</h4>
-                                <p class="text-[10px] text-slate-400">32 Teams</p>
-                            </div>
-                        </div>
-                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </a>
-
-                    <a href="#" class="flex items-center justify-between p-3 rounded-2xl bg-[#1e293b]/50 hover:bg-[#1e293b] border border-slate-800/80 transition">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-xl bg-orange-500/10 text-orange-400 flex items-center justify-center font-bold text-xs">LL</div>
-                            <div>
-                                <h4 class="text-xs font-bold text-white">La Liga</h4>
-                                <p class="text-[10px] text-slate-400">20 Teams</p>
-                            </div>
-                        </div>
-                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </a>
-
-                    <a href="#" class="flex items-center justify-between p-3 rounded-2xl bg-[#1e293b]/50 hover:bg-[#1e293b] border border-slate-800/80 transition">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center font-bold text-xs">SA</div>
-                            <div>
-                                <h4 class="text-xs font-bold text-white">Serie A</h4>
-                                <p class="text-[10px] text-slate-400">20 Teams</p>
-                            </div>
-                        </div>
-                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </a>
-
-                    <a href="#" class="flex items-center justify-between p-3 rounded-2xl bg-[#1e293b]/50 hover:bg-[#1e293b] border border-slate-800/80 transition">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-xl bg-yellow-500/10 text-yellow-400 flex items-center justify-center font-bold text-xs">BL</div>
-                            <div>
-                                <h4 class="text-xs font-bold text-white">Bundesliga</h4>
-                                <p class="text-[10px] text-slate-400">18 Teams</p>
-                            </div>
-                        </div>
-                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </a>
-
-                    <a href="#" class="flex items-center justify-between p-3 rounded-2xl bg-[#1e293b]/50 hover:bg-[#1e293b] border border-slate-800/80 transition">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold text-xs">L1</div>
-                            <div>
-                                <h4 class="text-xs font-bold text-white">Ligue 1</h4>
-                                <p class="text-[10px] text-slate-400">18 Teams</p>
-                            </div>
-                        </div>
-                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </a>
+                <div class="space-y-2" aria-label="Popular ESPN leagues">
+                    <p class="px-1 pt-1 text-[10px] uppercase tracking-widest font-bold text-slate-500">Football</p>
+                    <button type="button" data-league-button data-sport="soccer" data-league="eng.1" aria-pressed="false" class="league-choice"><span class="league-mark text-purple-300 bg-purple-500/10">PL</span><span class="league-copy"><strong>Premier League</strong><small>England</small></span><span class="league-arrow">›</span></button>
+                    <button type="button" data-league-button data-sport="soccer" data-league="uefa.champions" aria-pressed="false" class="league-choice"><span class="league-mark text-blue-300 bg-blue-500/10">CL</span><span class="league-copy"><strong>UEFA Champions League</strong><small>Europe</small></span><span class="league-arrow">›</span></button>
+                    <button type="button" data-league-button data-sport="soccer" data-league="esp.1" aria-pressed="false" class="league-choice"><span class="league-mark text-orange-300 bg-orange-500/10">LL</span><span class="league-copy"><strong>LaLiga</strong><small>Spain</small></span><span class="league-arrow">›</span></button>
+                    <button type="button" data-league-button data-sport="soccer" data-league="ita.1" aria-pressed="false" class="league-choice"><span class="league-mark text-cyan-300 bg-cyan-500/10">SA</span><span class="league-copy"><strong>Serie A</strong><small>Italy</small></span><span class="league-arrow">›</span></button>
+                    <button type="button" data-league-button data-sport="soccer" data-league="ger.1" aria-pressed="false" class="league-choice"><span class="league-mark text-yellow-300 bg-yellow-500/10">BL</span><span class="league-copy"><strong>Bundesliga</strong><small>Germany</small></span><span class="league-arrow">›</span></button>
+                    <button type="button" data-league-button data-sport="soccer" data-league="fra.1" aria-pressed="false" class="league-choice"><span class="league-mark text-emerald-300 bg-emerald-500/10">L1</span><span class="league-copy"><strong>Ligue 1</strong><small>France</small></span><span class="league-arrow">›</span></button>
+                    <p class="px-1 pt-3 text-[10px] uppercase tracking-widest font-bold text-slate-500">North America</p>
+                    <button type="button" data-league-button data-sport="basketball" data-league="nba" aria-pressed="false" class="league-choice"><span class="league-mark text-orange-300 bg-orange-500/10">NBA</span><span class="league-copy"><strong>NBA</strong><small>Basketball</small></span><span class="league-arrow">›</span></button>
+                    <button type="button" data-league-button data-sport="football" data-league="nfl" aria-pressed="false" class="league-choice"><span class="league-mark text-sky-300 bg-sky-500/10">NFL</span><span class="league-copy"><strong>NFL</strong><small>American football</small></span><span class="league-arrow">›</span></button>
+                    <button type="button" data-league-button data-sport="baseball" data-league="mlb" aria-pressed="false" class="league-choice"><span class="league-mark text-red-300 bg-red-500/10">MLB</span><span class="league-copy"><strong>MLB</strong><small>Baseball</small></span><span class="league-arrow">›</span></button>
+                    <button type="button" data-league-button data-sport="hockey" data-league="nhl" aria-pressed="false" class="league-choice"><span class="league-mark text-slate-200 bg-slate-500/10">NHL</span><span class="league-copy"><strong>NHL</strong><small>Ice hockey</small></span><span class="league-arrow">›</span></button>
                 </div>
-            </div>
+            </aside>
 
             <!-- Column 2: Live Scores Ticker & Container (6 Cols) -->
             <div class="lg:col-span-6 space-y-6">
@@ -869,43 +827,7 @@
         </div>
     </footer>
 
-    <script>
-        const API_KEY = 'c9915d83c2msh236537aa338a7a9p11aab4jsn55d67c96e334';
-        const API_HOST = 'allsportsapi2.p.rapidapi.com';
+    <script src="./espn.js" defer></script>
 
-        async function safeFetch(url) {
-            const options = {
-                method: 'GET',
-                headers: {
-                    'x-rapidapi-key': API_KEY,
-                    'x-rapidapi-host': API_HOST,
-                    'Content-Type': 'application/json'
-                }
-            };
-            try {
-                const response = await fetch(url, options);
-                if (!response.ok) return null;
-                const text = await response.text();
-                if (!text || text.trim() === "") return null;
-                return JSON.parse(text);
-            } catch (err) {
-                console.error("API Fetch Error:", err);
-                return null;
-            }
-        }
-
-        window.fetchMatchStats = async function(eventId) {
-            console.log("Fetching statistics for event:", eventId);
-            const data = await safeFetch(`https://${API_HOST}/api/match/${eventId}/statistics`);
-            if (data) {
-                console.log("Match statistics received:", data);
-            }
-        };
-
-        window.fetchMatches = async function() {
-            const result = await safeFetch(`https://${API_HOST}/api/matches/live`);
-            console.log("Live matches API response:", result);
-        };
-    </script>
 </body>
 </html>
