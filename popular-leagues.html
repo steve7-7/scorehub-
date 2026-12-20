@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0f19">
+    <meta name="description" content="Explore popular football, basketball, American football, baseball and hockey leagues on ScoreHub.">
+    <title>Popular Leagues · ScoreHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background:#0b0f19; color:#f8fafc; }
+        * { box-sizing:border-box; }
+        body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 50% -20%,rgba(16,185,129,.13),transparent 45%),#0b0f19; }
+        a { color:inherit; text-decoration:none; }
+        button,input { font:inherit; }
+        .topbar { position:sticky; top:0; z-index:5; border-bottom:1px solid #1e293b; background:rgba(15,23,42,.88); backdrop-filter:blur(16px); }
+        .topbar-inner { max-width:1180px; margin:auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:18px; }
+        .brand { display:flex; gap:11px; align-items:center; }
+        .brand-mark { width:38px; height:38px; display:grid; place-items:center; border-radius:12px; color:#052e2b; font-weight:900; background:linear-gradient(135deg,#34d399,#2dd4bf); box-shadow:0 8px 24px #10b98133; }
+        .brand-name { font-weight:800; letter-spacing:-.04em; }
+        .brand-tag { margin-top:2px; color:#94a3b8; font-size:10px; }
+        .home-link { display:inline-flex; align-items:center; gap:8px; color:#cbd5e1; font-size:13px; font-weight:600; transition:color .2s; }
+        .home-link:hover { color:#34d399; }
+        main { width:min(1180px,100%); margin:0 auto; padding:58px 24px 76px; }
+        .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:7px 11px; border:1px solid #164e3b; border-radius:999px; color:#6ee7b7; background:#064e3b44; font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+        .eyebrow-dot { width:7px; height:7px; border-radius:50%; background:#34d399; box-shadow:0 0 12px #34d399; }
+        h1 { margin:18px 0 12px; font-size:clamp(36px,6vw,58px); line-height:1.03; letter-spacing:-.055em; }
+        h1 span { color:#34d399; }
+        .intro { max-width:620px; color:#94a3b8; font-size:15px; line-height:1.7; }
+        .toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:34px 0 18px; }
+        .filters { display:flex; flex-wrap:wrap; gap:8px; }
+        .filter { border:1px solid #293548; border-radius:999px; padding:9px 14px; color:#cbd5e1; background:#111827; font-size:12px; font-weight:600; cursor:pointer; transition:all .18s; }
+        .filter:hover { border-color:#34d39966; color:#fff; }
+        .filter[aria-pressed="true"] { border-color:#34d399; background:#10b981; color:#06281f; }
+        .search { width:min(260px,100%); padding:11px 14px; outline:0; border:1px solid #293548; border-radius:13px; color:white; background:#111827; font-size:12px; }
+        .search:focus { border-color:#10b981; box-shadow:0 0 0 3px #10b98122; }
+        .results-meta { display:flex; justify-content:space-between; gap:14px; margin:0 2px 14px; color:#64748b; font-size:11px; }
+        .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+        .league-card { --accent:#34d399; position:relative; min-height:222px; display:flex; flex-direction:column; padding:20px; overflow:hidden; border:1px solid #1e293b; border-radius:22px; background:linear-gradient(145deg,#131c2d,#101723 75%); transition:transform .2s,border-color .2s,box-shadow .2s; }
+        .league-card[hidden] { display:none; }
+        .league-card::after { position:absolute; content:""; width:150px; height:150px; right:-82px; top:-82px; border-radius:50%; background:var(--accent); opacity:.08; filter:blur(1px); transition:opacity .2s,transform .2s; }
+        .league-card:hover { transform:translateY(-3px); border-color:color-mix(in srgb,var(--accent) 55%,#1e293b); box-shadow:0 16px 36px #0004; }
+        .league-card:hover::after { opacity:.16; transform:scale(1.2); }
+        .card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+        .league-mark { display:grid; place-items:center; flex:0 0 46px; height:46px; border:1px solid color-mix(in srgb,var(--accent) 22%,transparent); border-radius:15px; color:var(--accent); background:color-mix(in srgb,var(--accent) 10%,transparent); font-size:12px; font-weight:800; letter-spacing:-.03em; }
+        .category { padding:6px 8px; border:1px solid #33415588; border-radius:999px; color:#94a3b8; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; }
+        .league-card h2 { margin:17px 0 5px; font-size:16px; letter-spacing:-.025em; }
+        .region { color:#94a3b8; font-size:11px; }
+        .card-bottom { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:18px; }
+        .score-link { display:inline-flex; align-items:center; gap:7px; color:#6ee7b7; font-size:11px; font-weight:700; }
+        .score-link:hover { color:#a7f3d0; }
+        .arrow { color:#64748b; font-size:18px; transition:transform .18s; }
+        .league-card:hover .arrow { color:var(--accent); transform:translateX(3px); }
+        .empty { display:none; padding:48px 20px; border:1px dashed #334155; border-radius:20px; color:#94a3b8; text-align:center; }
+        footer { max-width:1180px; margin:auto; padding:20px 24px 34px; border-top:1px solid #1e293b; color:#64748b; font-size:11px; display:flex; justify-content:space-between; gap:12px; }
+        @media(max-width:850px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .toolbar { align-items:flex-start; flex-direction:column; } .search { width:100%; } }
+        @media(max-width:540px) { .topbar-inner { padding:12px 16px; } main { padding:42px 16px 58px; } .grid { grid-template-columns:1fr; } .league-card { min-height:190px; } .intro { font-size:14px; } footer { padding:18px 16px 28px; flex-direction:column; } }
+        @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="./index.html" aria-label="ScoreHub home">
+                <span class="brand-mark" aria-hidden="true">S</span>
+                <span><span class="brand-name">ScoreHub</span><span class="brand-tag">Every Score. Every Moment.</span></span>
+            </a>
+            <a class="home-link" href="./index.html"><span aria-hidden="true">←</span> Back to scores</a>
+        </div>
+    </header>
+    <main>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> The competitions fans follow</div>
+        <h1>Popular <span>leagues.</span></h1>
+        <p class="intro">Explore the competitions that bring fans together. Choose a league to open its live scores and today’s schedule, powered by ESPN.</p>
+
+        <section aria-label="Browse leagues">
+            <div class="toolbar">
+                <div class="filters" role="group" aria-label="Filter leagues by sport">
+                    <button class="filter" type="button" data-filter="all" aria-pressed="true">All leagues</button>
+                    <button class="filter" type="button" data-filter="soccer" aria-pressed="false">⚽ Football</button>
+                    <button class="filter" type="button" data-filter="basketball" aria-pressed="false">🏀 Basketball</button>
+                    <button class="filter" type="button" data-filter="football" aria-pressed="false">🏈 American football</button>
+                    <button class="filter" type="button" data-filter="baseball" aria-pressed="false">⚾ Baseball</button>
+                    <button class="filter" type="button" data-filter="hockey" aria-pressed="false">🏒 Hockey</button>
+                </div>
+                <label><span hidden>Search leagues</span><input class="search" type="search" id="league-search" aria-label="Search popular leagues" placeholder="Search leagues or regions…" autocomplete="off"></label>
+            </div>
+            <div class="results-meta"><span id="result-count" aria-live="polite">10 leagues</span><span>Scoreboards refresh automatically</span></div>
+            <div class="grid" id="league-grid">
+                <a class="league-card" style="--accent:#a78bfa" data-sport="soccer" data-search="premier league england football epl" href="./index.html?sport=soccer&amp;league=eng.1">
+                    <div class="card-top"><span class="league-mark">PL</span><span class="category">Football · England</span></div><h2>Premier League</h2><span class="region">Top-flight football from England</span><div class="card-bottom"><span class="score-link">View scores <span aria-hidden="true">→</span></span><span class="arrow" aria-hidden="true">›</span></div>
+                </a>
+                <a class="league-card" style="--accent:#60a5fa" data-sport="soccer" data-search="uefa champions league europe football ucl" href="./index.html?sport=soccer&amp;league=uefa.champions">
+                    <div class="card-top"><span class="league-mark">UCL</span><span class="category">Football · Europe</span></div><h2>UEFA Champions League</h2><span class="region">Europe’s leading club competition</span><div class="card-bottom"><span class="score-link">View scores <span aria-hidden="true">→</span></span><span class="arrow" aria-hidden="true">›</span></div>
+                </a>
+                <a class="league-card" style="--accent:#fb923c" data-sport="soccer" data-search="laliga la liga spain football" href="./index.html?sport=soccer&amp;league=esp.1">
+                    <div class="card-top"><span class="league-mark">LL</span><span class="category">Football · Spain</span></div><h2>LaLiga</h2><span class="region">Spain’s premier football division</span><div class="card-bottom"><span class="score-link">View scores <span aria-hidden="true">→</span></span><span class="arrow" aria-hidden="true">›</span></div>
+                </a>
+                <a class="league-card" style="--accent:#22d3ee" data-sport="soccer" data-search="serie a italy football" href="./index.html?sport=soccer&amp;league=ita.1">
+                    <div class="card-top"><span class="league-mark">SA</span><span class="category">Football · Italy</span></div><h2>Serie A</h2><span class="region">Italy’s top-flight club competition</span><div class="card-bottom"><span class="score-link">View scores <span aria-hidden="true">→</span></span><span class="arrow" aria-hidden="true">›</span></div>
+                </a>
+                <a class="league-card" style="--accent:#facc15" data-sport="soccer" data-search="bundesliga germany football" href="./index.html?sport=soccer&amp;league=ger.1">
+                    <div class="card-top"><span class="league-mark">BL</span><span class="category">Football · Germany</span></div><h2>Bundesliga</h2><span class="region">Germany’s premier football league</span><div class="card-bottom"><span class="score-link">View scores <span aria-hidden="true">→</span></span><span class="arrow" aria-hidden="true">›</span></div>
+                </a>
+                <a class="league-card" style="--accent:#34d399" data-sport="soccer" data-search="ligue 1 france football" href="./index.html?sport=soccer&amp;league=fra.1">
+                    <div class="card-top"><span class="league-mark">L1</span><span class="category">Football · France</span></div><h2>Ligue 1</h2><span class="region">France’s top-flight football league</span><div class="card-bottom"><span class="score-link">View scores <span aria-hidden="true">→</span></span><span class="arrow" aria-hidden="true">›</span></div>
+                </a>
+                <a class="league-card" style="--accent:#fb923c" data-sport="basketball" data-search="nba basketball united states usa north america" href="./index.html?sport=basketball&amp;league=nba">
+                    <div class="card-top"><span class="league-mark">NBA</span><span class="category">Basketball · USA</span></div><h2>NBA</h2><span class="region">The National Basketball Association</span><div class="card-bottom"><span class="score-link">View scores <span aria-hidden="true">→</span></span><span class="arrow" aria-hidden="true">›</span></div>
+                </a>
+                <a class="league-card" style="--accent:#38bdf8" data-sport="football" data-search="nfl american football usa united states north america" href="./index.html?sport=football&amp;league=nfl">
+                    <div class="card-top"><span class="league-mark">NFL</span><span class="category">American football · USA</span></div><h2>NFL</h2><span class="region">The National Football League</span><div class="card-bottom"><span class="score-link">View scores <span aria-hidden="true">→</span></span><span class="arrow" aria-hidden="true">›</span></div>
+                </a>
+                <a class="league-card" style="--accent:#f87171" data-sport="baseball" data-search="mlb baseball usa united states north america" href="./index.html?sport=baseball&amp;league=mlb">
+                    <div class="card-top"><span class="league-mark">MLB</span><span class="category">Baseball · USA</span></div><h2>MLB</h2><span class="region">Major League Baseball</span><div class="card-bottom"><span class="score-link">View scores <span aria-hidden="true">→</span></span><span class="arrow" aria-hidden="true">›</span></div>
+                </a>
+                <a class="league-card" style="--accent:#cbd5e1" data-sport="hockey" data-search="nhl hockey ice hockey usa canada north america" href="./index.html?sport=hockey&amp;league=nhl">
+                    <div class="card-top"><span class="league-mark">NHL</span><span class="category">Ice hockey · North America</span></div><h2>NHL</h2><span class="region">The National Hockey League</span><div class="card-bottom"><span class="score-link">View scores <span aria-hidden="true">→</span></span><span class="arrow" aria-hidden="true">›</span></div>
+                </a>
+            </div>
+            <div class="empty" id="empty-state">No leagues match your search. Try another name or sport.</div>
+        </section>
+    </main>
+    <footer><span>© 2026 ScoreHub</span><span>League scoreboards powered by ESPN.</span></footer>
+    <script>
+        (() => {
+            const cards = [...document.querySelectorAll('.league-card')];
+            const filters = [...document.querySelectorAll('[data-filter]')];
+            const search = document.getElementById('league-search');
+            const count = document.getElementById('result-count');
+            const empty = document.getElementById('empty-state');
+            let activeFilter = 'all';
+            const update = () => {
+                const query = search.value.trim().toLowerCase();
+                let visible = 0;
+                cards.forEach((card) => {
+                    const matchesSport = activeFilter === 'all' || card.dataset.sport === activeFilter;
+                    const matchesText = !query || card.dataset.search.includes(query) || card.textContent.toLowerCase().includes(query);
+                    const show = matchesSport && matchesText;
+                    card.hidden = !show;
+                    if (show) visible += 1;
+                });
+                count.textContent = `${visible} ${visible === 1 ? 'league' : 'leagues'}`;
+                empty.style.display = visible ? 'none' : 'block';
+            };
+            filters.forEach((button) => button.addEventListener('click', () => {
+                activeFilter = button.dataset.filter;
+                filters.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+                update();
+            }));
+            search.addEventListener('input', update);
+        })();
+    </script>
+</body>
+</html>
